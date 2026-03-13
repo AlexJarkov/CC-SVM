@@ -1,0 +1,72 @@
+============================================================
+  CARGA Y EXPLORACIÓN DEL DATASET
+============================================================
+
+Shape: (284807, 31)
+
+Distribución de clases:
+  Clase 0 (Legítimo): 284315  (99.827%)
+  Clase 1 (Fraude  ):    492  (0.173%)
+
+Valores nulos: 0
+
+Estadísticas de Amount:
+count    284807.000000
+mean         88.349619
+std         250.120109
+min           0.000000
+25%           5.600000
+50%          22.000000
+75%          77.165000
+max       25691.160000
+
+Train: (227845, 29) | Test: (56962, 29)
+
+[Balance] Undersampling → 788 muestras (394 fraude / 394 legítimo)
+
+============================================================
+  ENTRENAMIENTO DEL MODELO SVM
+============================================================
+
+Entrenando SVM (kernel=rbf, C=1.0, gamma=scale, class_weight=None)...
+(Puede tardar varios minutos en el dataset completo — considera un subset para pruebas)
+✓ Entrenamiento completado.
+
+============================================================
+  EVALUACIÓN DEL MODELO
+============================================================
+
+ROC-AUC Score         : 0.9771
+Average Precision (AP): 0.5949
+
+Classification Report:
+              precision    recall  f1-score   support
+
+Legítimo (0)       1.00      0.98      0.99     56864
+  Fraude (1)       0.07      0.90      0.14        98
+
+    accuracy                           0.98     56962
+   macro avg       0.54      0.94      0.56     56962
+weighted avg       1.00      0.98      0.99     56962
+
+
+Matriz de Confusión:
+  Verdaderos Negativos (TN) : 55773  — legítimos clasificados correctamente
+  Falsos Positivos    (FP) :  1091  — legítimos marcados como fraude
+  Falsos Negativos    (FN) :    10  — fraudes NO detectados  ← crítico
+  Verdaderos Positivos (TP) :    88  — fraudes detectados correctamente
+
+✓ Gráficas guardadas en svm_fraud_results.png
+
+✓ Modelo guardado en: svm_fraud_model.pkl
+
+============================================================
+  EJEMPLO DE INFERENCIA EN PRODUCCIÓN
+============================================================
+
+Transacción de ejemplo: {'prediccion': 'FRAUDE', 'probabilidad': 0.9074, 'threshold': 0.5, 'accion': 'BLOQUEAR'}
+
+============================================================
+  PIPELINE COMPLETADO
+  ROC-AUC Final: 0.9771
+============================================================
